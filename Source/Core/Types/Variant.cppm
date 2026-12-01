@@ -29,7 +29,7 @@ export namespace jpt
         static_assert(kTypesCount > 0, "Variant must have at least one type");
 
     private:
-        Byte m_buffer[kMaxTypeSize];       /**< The buffer to store the value of the Variant. Sized by the biggest type */
+        alignas(TArgs...) Byte m_buffer[kMaxTypeSize];       /**< The buffer to store the value of the Variant. Sized by the biggest type */
         TIndex m_currentIndex = kInvalidValue<TIndex>;  /**< The current using index in m_typeInfos */
 
     public:
